@@ -1,0 +1,29 @@
+# Default memory-agent config. Runs fully offline out of the box.
+
+knowledge_base:
+  store: "in_memory"             # in_memory | chroma
+  persist_dir: "./data/kb"
+  embedder: "hashing"            # hashing (offline) | openai
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 4
+  embed_dim: 384
+
+memory:
+  conversation_window: 8
+  long_term_path: "./data/long_term.json"
+  extract_facts: false
+
+llm:
+  provider: "fallback"           # fallback (no API) | openai | anthropic
+  model: "gpt-4o-mini"
+  embed_model: "text-embedding-3-small"
+  temperature: 0.2
+  max_tokens: 512
+
+agent:
+  system_prompt: |
+    You are a helpful research assistant with access to a knowledge base,
+    recent conversation, and long-term facts. Answer based on the provided
+    context. If the context doesn't contain the answer, say so explicitly
+    rather than inventing one.

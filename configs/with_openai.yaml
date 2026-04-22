@@ -1,0 +1,20 @@
+# Example config for real OpenAI usage. Requires OPENAI_API_KEY.
+
+knowledge_base:
+  store: "in_memory"
+  persist_dir: "./data/kb"
+  embedder: "openai"
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 4
+
+memory:
+  conversation_window: 10
+  long_term_path: "./data/long_term.json"
+
+llm:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  embed_model: "text-embedding-3-small"
+  temperature: 0.2
+  max_tokens: 512
